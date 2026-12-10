@@ -41,7 +41,7 @@ Settings → Apps → **Accordo 432** → Uninstall. Audio devices go back to no
 
 - Accordo 432 is a system **APO** (Audio Processing Object), the official Windows mechanism for system-wide audio effects. It sets `DisableProtectedAudioDG=1` so Windows accepts an effect that is not signed by Microsoft, as other system-wide audio tools do.
 - Apps that use exclusive mode or ASIO (some studio software) bypass Windows audio effects, so they are not retuned.
-- A big Windows or audio-driver update can unhook it. Reinstalling fixes it.
+- New audio outputs (an external sound card, USB headphones) are picked up automatically: a small background service hooks the effect to them a few seconds after you plug them in (audio pauses for 1–2 seconds, once). It also re-hooks outputs reset by a Windows or driver update. If something still goes wrong, reinstalling fixes it.
 - **Volume:** GAIN is 0 dB, so 432 Hz plays at the same level as the original. The only exception is very loud masters (mixed right up to 0 dBFS, like many modern metal, EDM or trap tracks): there PEAK GUARD gently lowers the peaks that would clip, so in 432 you may hear about 1 dB less. If you notice it, turn GAIN up by about +1 dB to make up for it: PEAK GUARD still keeps the peaks from distorting. On normalized content (Spotify, YouTube with default settings) it practically never acts. PEAK GUARD can stay lit on such tracks even at 440 Hz / 0 dB: it is only catching samples that would clip anyway.
 - This project makes no health claims about 432 Hz. It just gives you the choice of tuning.
 
@@ -56,6 +56,7 @@ Something not working, or an idea to make Accordo 432 better? Please open an **[
 - **Installare:** scarica l'installer da **[Releases](https://github.com/Lukayda/Accordo432/releases/latest)** e aprilo: non fa domande. Se compare "PC protetto", clicca **Ulteriori informazioni → Esegui comunque** (l'app non è firmata con un certificato a pagamento).
 - **Usare:** il pulsante ON/OFF passa dal vivo tra 432 e 440. La manopola GAIN regola il volume (doppio clic = 0 dB). Clic destro sull'icona vicino all'orologio per il menu, compresa la voce "Start with Windows".
 - **Volume:** il GAIN è a 0 dB, quindi in 432 il volume è uguale all'originale. Solo sui brani masterizzati molto forti (vicini a 0 dBFS, come tanto metal, EDM o trap moderni) il PEAK GUARD abbassa con delicatezza i picchi che andrebbero in distorsione, quindi in 432 puoi sentire circa 1 dB in meno. Se lo noti, alza il GAIN di circa +1 dB per compensare: il PEAK GUARD continua comunque a impedire la distorsione. Su Spotify e YouTube (normalizzati) non interviene quasi mai.
+- **Nuove uscite audio:** se colleghi una scheda audio esterna o delle cuffie USB, Accordo 432 le aggancia da solo dopo pochi secondi (senti 1-2 secondi di silenzio, una volta sola). Non serve reinstallare.
 - **Aggiornare:** l'app ti avvisa quando esce una versione nuova.
 - **Problemi o idee:** scrivili nelle **[Issues](https://github.com/Lukayda/Accordo432/issues/new)**, anche in italiano e senza termini tecnici. Per un problema aiuta indicare versione di Windows, dispositivo audio e cosa succede. Ogni segnalazione viene letta e le correzioni arrivano con i prossimi aggiornamenti.
 - **Disinstallare:** Impostazioni → App → Accordo 432.
